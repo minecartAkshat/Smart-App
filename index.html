@@ -7,57 +7,204 @@
   <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 40rem; line-height: 1.45; padding: 0 1rem; }
-    section { margin-top: 1.5rem; }
-    h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
-    ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
-    button, textarea { font: inherit; }
-    textarea { width: 100%; min-height: 6rem; }
-    .error { color: #8a1f1f; }
-    .muted { color: #444; }
+  :root {
+    --page-bg: #f5f7f8;
+    --card-bg: #ffffff;
+    --text-main: #26343d;
+    --text-muted: #596a75;
+    --accent: #426f80;
+    --border: #dce5e9;
+    --focus: #145c91;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 24px 16px;
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-family: system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin-bottom: 4px;
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  p {
+    margin-top: 8px;
+  }
+  .muted,
+  .result-date {
+    color: var(--text-muted);
+  }
+  section {
+    margin-top: 28px;
+  }
+  .patient-card,
+  .result-card,
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .patient-card {
+    margin-top: 24px;
+  }
+  .patient-name {
+    margin: 6px 0;
+    font-size: 1.35rem;
+    font-weight: 650;
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .result-label {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .result-value {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .result-date {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+  }
+  .info-card {
+    margin-top: 20px;
+  }
+  button,
+  a {
+    font: inherit;
+  }
+  a {
+    color: var(--accent);
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .error {
+    color: #8a1f1f;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    body {
+      padding: 18px 12px;
+    }
+    .results-grid {
+      grid-template-columns: 1fr;
+    }
+    .patient-card,
+    .result-card,
+    .info-card {
+      padding: 16px;
+    }
+  }
     #qr { display: none; margin-top: 0.75rem; }
   </style>
 </head>
 <body>
   <main>
-    <h1>My summary</h1>
-
+    <header>
+      <h1>My health record</h1>
+      <p class="muted">A simple view of your health information.</p>
+    </header>
+  
+    <!-- Sign-in links remain available when the patient is not signed in. -->
     <section id="signed-out">
-      <p>Sign in as the patient. This app builds an International Patient Summary from your sandbox record, then a SMART Health Link you can scan.</p>
+      <p>Please sign in to view your health information.</p>
       <ul>
         <li><a href="./launch.html">Sign in</a></li>
         <li><a href="./health.html">Health check</a></li>
       </ul>
     </section>
-
+  
+    <!-- Patient identity and results appear after SMART authorization. -->
     <section id="record" hidden>
-      <h2>Patient</h2>
-      <p id="identity"></p>
-
-      <h2>Problems</h2>
-      <ul id="problems"></ul>
-      <h2>Allergies</h2>
-      <ul id="allergies"></ul>
-      <h2>Medications</h2>
-      <ul id="medications"></ul>
-      <h2>Immunizations</h2>
-      <ul id="immunizations"></ul>
-      <h2>Results</h2>
-      <ul id="results"></ul>
-
-      <section>
-        <h2>SMART Health Link</h2>
-        <p class="muted">Creates a SMART Health Link and hosts the encrypted summary on the public SHL demo server so you can scan right away.</p>
-        <p><button id="share" type="button">Create health link</button></p>
-        <p id="share-status" class="muted"></p>
-        <textarea id="share-link" hidden readonly></textarea>
-        <p id="qr" aria-label="QR code for the SMART Health Link"></p>
+      <section id="patient-profile" class="patient-card">
+        <h2>Patient information</h2>
+        <p id="identity" class="patient-name"></p>
+        <p id="demographics" class="muted"></p>
+    </section>
+  
+    <section id="recent-results">
+        <h2>Recent results</h2>
+        <p class="muted">
+          Your latest available measurements and test results.
+        </p>
+  
+        <div class="results-grid">
+          <article class="result-card">
+            <p class="result-label">Height</p>
+            <p id="height-value" class="result-value">Loading…</p>
+            <p id="height-date" class="result-date"></p>
+          </article>
+  
+          <article class="result-card">
+            <p class="result-label">Blood pressure</p>
+            <p id="bp-value" class="result-value">Loading…</p>
+            <p id="bp-date" class="result-date"></p>
+          </article>
+  
+          <article class="result-card">
+            <p class="result-label">HDL cholesterol</p>
+            <p id="hdl-value" class="result-value">Loading…</p>
+            <p id="hdl-date" class="result-date"></p>
+          </article>
+  
+          <article class="result-card">
+            <p class="result-label">LDL cholesterol</p>
+            <p id="ldl-value" class="result-value">Loading…</p>
+            <p id="ldl-date" class="result-date"></p>
+          </article>
+        </div>
+    </section>
+  
+      <section class="info-card">
+        <h2>About your results</h2>
+        <p>
+          These measurements come from your healthcare record.
+          A result marked "Not recorded" may not have been available
+          in the information shared with this application.
+        </p>
       </section>
-
+  
       <p><a href="./" id="sign-out">Sign out</a></p>
     </section>
-
-    <p id="error" class="error" hidden></p>
+  
+    <p id="loading" role="status" aria-live="polite" hidden>
+      Loading your health information…
+    </p>
+  
+    <p id="empty-state" role="status" hidden>
+      This sandbox patient has no matching observations.
+    </p>
+  
+    <p id="error" class="error" role="alert" hidden></p>
   </main>
   <script>
     var params = new URLSearchParams(location.search);
