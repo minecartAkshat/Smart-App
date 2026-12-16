@@ -2,9 +2,9 @@
 
 A patient-facing SMART on FHIR application that retrieves Patient and selected Observation resources and presents recent health measurements through an accessible, autism-informed dashboard. It includes an experimental SMART Health Link sharing feature for sharing a limited FHIR health summary.
 
--**App:** https://minecartakshat.github.io/Smart-App/launch.html
+-**App:** https://minecartAkshat.github.io/Smart-App/launch.html
 
--**Repository:** https://minecartakshat.github.io/Smart-App
+-**Repository:** https://minecartAkshat.github.io/Smart-App
 
 ## Files
 
@@ -26,7 +26,7 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 
 | Feature | Description |
 | --- | --- |
-| First URL to open | https://minecartakshat.github.io/Smart-App/launch.html |
+| First URL to open | https://minecartAkshat.github.io/Smart-App/launch.html |
 | Sandbox | SMART Health IT R4 Sandbox (https://launch.smarthealthit.org/). No launch setup needed, as launch.html contains sandbox settings.|
 | Launch Mode | Patient Standalone Launch (sandbox launch type 3) |
 | Settings to Enter | None. All configuration is public and available in launch.html (See Requirement 3).|
@@ -36,8 +36,8 @@ Steps:
 1. Open the link above (launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
 2. On **Patient Login**, choose any patient and select *Login*. The sandbox will accept any password for demo purposes.
 3. On **Authorize App Launch**, review requested permissions and select *Approve*.
-4. The browser redirects to index.html, which displays the patient dashboard titled 'My Health Record". **Success:** the page displays Patient Information (including name, age, gender, and date of birth), most recent results (blood pressure, height, and HDL/LDL cholesterol), and link for sharing health information.
-5. At the bottom of the record, select Create QR Code to generate QR code for summary of patient (scan via phone).
+4. The browser redirects to index.html, which displays the patient dashboard titled "My Health Record". **Success:** the page displays Patient Information (including name, age, gender, and date of birth), most recent results (blood pressure, height, and HDL/LDL cholesterol), and link for sharing health information.
+6. At the bottom of the record, select Create QR Code to generate QR code for summary of patient (scan via phone).
 
 ## Requirement 1: Working App and Clear Purpose
 
@@ -63,16 +63,16 @@ Library: fhirclient.js 3.0.1, qrcodejs 1.0.0 loaded from jsdelivr.
 | Component | In This App |
 | --- | --- |
 | Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch (patient to be selected). |
-| FHIR server base URL | --- |
-| Client ID | --- |
-| Scope | --- |
-| Redirect URI | --- |
-| Starting Authorization | --- |
-| Completing Authorization | --- |
+| FHIR server base URL | sandboxIss, built as https://launch.smarthealthit.org/v/r4/sim/{encoded launchOptions}/fhir. authorize() reads {iss}/.well-known/smart-configuration to find authorization and token endpoints. |
+| Client ID | my_web_app : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
+| Scope | openid fhirUser returns ID token naming signed-in user. patient/Patient.read and patient/Observation.read allow reading these resources for the user (patient). All resources are read-only. |
+| Redirect URI | index.html, redirected by authorization server with authorization code. It must match app's registered redirect so codes are only delivered on this app. |
+| Starting Authorization | launch.html calls FHIR.oauth2.authorize({ clientId , scope , redirectUri , iss }). Library performs discovery, creates PKCE code_verifier and code_challenge and state value, saves these values in sessionStorage, and redirects browser to authorization endpoint. |
+| Completing Authorization | index.html calls FHIR.oauth2.ready(). It checks state, sends authorization code and code_verifier to token endpoint, receives access token, and returns a client. Every client.request() then sends Authorization: Bearer {access token} to FHIR server. |
 
 ## Requirement 4: Accurate and Understandable Information
 
-* Available patient information is displayed (at the top of the page) so the user can understand whose information is being viewed. Only fields returned by the Patient resource are displayed; absent fields should not return invented values.
+* Available patient information is displayed (at the top of the page) so the patient can understand that their information is being displayed. Only fields returned by the Patient resource are displayed; absent fields should not return invented values.
 * App marks an important difference between available information, missing information, and technical errors.
 * App emphasizes predictability (consistent layout), clarity (clear labels).
 
