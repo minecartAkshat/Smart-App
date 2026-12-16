@@ -58,9 +58,11 @@ Steps:
 
 ## Requirement 3: SMART Workflow and Settings
 
+Library: fhirclient.js 3.0.1, qrcodejs 1.0.0 loaded from jsdelivr.
+
 | Component | In This App |
 | --- | --- |
-| Launch Type | --- |
+| Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch (patient to be selected). |
 | FHIR server base URL | --- |
 | Client ID | --- |
 | Scope | --- |
@@ -72,7 +74,7 @@ Steps:
 
 * Available patient information is displayed (at the top of the page) so the user can understand whose information is being viewed. Only fields returned by the Patient resource are displayed; absent fields should not return invented values.
 * App marks an important difference between available information, missing information, and technical errors.
-* App emphasizes predictability (consistent layout), clarity (clear labels), and 
+* App emphasizes predictability (consistent layout), clarity (clear labels).
 
 ## Requirement 5: Responsible Development
 
