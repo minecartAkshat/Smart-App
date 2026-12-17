@@ -1,6 +1,6 @@
 # Autism-Informed Patient Results Dashboard
 
-A patient-facing SMART on FHIR application that retrieves Patient and selected Observation resources and presents recent health measurements through an accessible, autism-informed dashboard. It includes an experimental SMART Health Link sharing feature for sharing a limited FHIR health summary.
+A patient-facing SMART on FHIR application that retrieves Patient and selected Observation resources from a FHIR R4 server and presents the information through a clear, organized, and sharable dashboard. The app focuses on recent health measurements and lab results (retrieved through SMART on FHIR authorization) and includes an experimental SMART Health Link feature for sharing a limited FHIR health summary through QR Code.
 
 -**App:** https://minecartAkshat.github.io/Smart-App/launch.html
 
@@ -28,20 +28,23 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 | --- | --- |
 | First URL to open | https://minecartAkshat.github.io/Smart-App/launch.html |
 | Sandbox | SMART Health IT R4 Sandbox (https://launch.smarthealthit.org/). No launch setup needed, as launch.html contains sandbox settings.|
-| Launch Mode | Patient Standalone Launch (sandbox launch type 3) |
-| Settings to Enter | None. All configuration is public and available in launch.html (See Requirement 3).|
+| Launch Mode | Patient Standalone Launch (sandbox launch type 3, encoded in launchOptions). |
+| Manual Configuration Required | None. All configuration is public and available in launch.html (See Requirement 3).|
 
 Steps:
 
-1. Open the link above (launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
-2. On **Patient Login**, choose any patient and select *Login*. The sandbox will accept any password for demo purposes.
-3. On **Authorize App Launch**, review requested permissions and select *Approve*.
-4. The browser redirects to index.html, which displays the patient dashboard titled "My Health Record". **Success:** the page displays Patient Information (including name, age, gender, and date of birth), most recent results (blood pressure, height, and HDL/LDL cholesterol), and link for sharing health information.
-6. At the bottom of the record, select Create QR Code to generate QR code for summary of patient (scan via phone).
+1. Open the [link] (https://minecartAkshat.github.io/Smart-App/launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
+2. Connect to sandbox (app automatically constructs FHIR endpoint using encoded launchOptions configuration and redirects browser to sandbox).
+3. On **Patient Login**, select a test patient and select *Login*. The sandbox will accept any password for demo purposes.
+4. On **Authorize App Launch**, review requested permissions and select *Approve*. Requested permissions allow app to obtain patient context and read Patient and Observation resources.
+5. The browser redirects to index.html, which displays the patient dashboard titled "My Health Record". App restores authorized session and retrieves patient information.
+6. Review dashboard to confirm patient information and available recent result.
+   * **Success:** the page displays Patient Information (including name, age, gender, and date of birth), most recent results cards (blood pressure, height, and HDL/LDL cholesterol), About Your Results (explanation of information coming from patient record and unavailable information indicated as "Not Recorded"), and link for sharing health information.
+7. (*Optional*) At the bottom of the record, select Create QR Code to generate QR code for encrypted summary of patient and sharable link (scan via phone).
 
 ## Requirement 1: Working App and Clear Purpose
 
-**Intended Users:** Patients (especially those with an autism diagnosis or evaluation) who want a clearer view of selected health measurements and laboratory results and caregivers (with appropriate patient-authorized access) who help patients understand and organize their health information.
+**Intended Users:** Patients (especially those with an autism diagnosis or evaluation) who want a clearer view of selected health measurements and laboratory results. Caregivers (with appropriate patient-authorized access) who help patients understand and organize their health information.
 
 **Problem:** Patients often have to access their health information through multiple portals and EHR systems. When information is scattered across organizations, finding specific results and sharing records can be difficult.
 
@@ -56,10 +59,18 @@ Steps:
 | Patient | Retrieves patient identity and available demographics. |
 | Observation | Retrieves selected measurements and laboratory results. |
 
+**How These Resources Relate:** the app uses returned resources as follows:
+* Retrieves Patient resource to establish identity displayed on dashboard.
+* Searches for supported Observation codes for patient.
+* Follows FHIR Bundle's next links to retrieve additional pages for paginated results.
+* Identifies matching observations by LOINC codes.
+* Selects latest matching observation using available effective or issued date information.
+* Extracts valueQuantity values and available units for display.
+* Formats available observation dates for result cards.
 
 ## Requirement 3: SMART Workflow and Settings
 
-Library: fhirclient.js 3.0.1, qrcodejs 1.0.0 loaded from jsdelivr.
+Library: fhirclient.js 3.0.1 loaded from jsdelivr.
 
 | Component | In This App |
 | --- | --- |
@@ -73,21 +84,34 @@ Library: fhirclient.js 3.0.1, qrcodejs 1.0.0 loaded from jsdelivr.
 
 ## Requirement 4: Accurate and Understandable Information
 
-* Available patient information is displayed (at the top of the page) so the patient can understand that their information is being displayed. Only fields returned by the Patient resource are displayed; absent fields should not return invented values.
+* Available patient information is displayed (at the top of the page) so the patient can understand whose information is being displayed. Only fields returned by the Patient resource are displayed; absent fields should not return invented values.
 * App marks an important difference between available information, missing information, and technical errors.
-* App emphasizes predictability (consistent layout), clarity (clear labels).
+* Result cards display consistent results (height, blood pressure, and HDL/LDL cholesterol) with consistent format (recorded value, available unit, and recorded date).
+* "About Your Results" explains how missing values are displayed as "Not Recorded".
+* **Limitations:** app does not interpret missing value as normal result; app does not apply clinical reference ranges or label results as normal or abnormal.
 
 ## Requirement 5: Responsible Development
 
--**Synthetic Data:** app only connects with the SMART Health IT sandbox, whose patients are synthetic. No real patient data is involved with this application.
+-**Synthetic Data:** app only connects with the SMART Health IT sandbox, whose patients are synthetic for testing and development purposes. No real patient data is involved with this application or unverified public services.
 
--**Secret Protection:** repository contains no passwords, tokens, or client secrets. The app is a public client with no secrets. Access token only exists in the browser tab's sessionStorage, which is never written to repository or exported files and is cleared upon signing out.
+-**Secret Protection:** repository contains no passwords, tokens, or client secrets. The app is a public browser-based client with no secrets. Access token only exists in the browser tab's sessionStorage, which is never written to repository or exported files and is cleared upon signing out. HTTPS used for deployed authorization and data exchange.
 
 -**Limitations:** currently only retrieves Patient and certain Observation resources; does not currently provide proxy or caregiver authorization; does not provide clinical decision support, diagnosis, or treatment recommendations; accessibility goals will require further implementation and usability evaluation.
 
 ## Requirement 6: Patient-Facing "Kill the Clipboard" Feature
 
-Patient-facing software to share and organize patient health results, which includes an experimental SMART Health Link and QR code for sharing health information. 
+Application includes patient-facing digital sharing feature (through its experimental SMART Health Link and QR code).
+
+1. App retrieves authorized Patient and Observation resources.
+2. App creates limited FHIR document Bundle in browser.
+3. Bundle contains Composition, Patient resource, and available supported Observation resources.
+4. App generates random encryption key.
+5. App encrypts document using JSON Web Encryption.
+6. App uploads encrypted content to external SMART Health Link hosting service.
+7. App create SMART Health Link payload and displays QR code and sharable viewer link.
+
+Current implementation references api.vaxx.link (creates sharing location and hosts encrypted content) and viewer.tcpdev.org (provides viewer workflow used by generated QR code and link), both external dependencies.
+Generated document is a limited patient health summary.
 
 ## References
 
