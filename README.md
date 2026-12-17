@@ -33,7 +33,7 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 
 Steps:
 
-1. Open the [link] (https://minecartAkshat.github.io/Smart-App/launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
+1. Open the [link](https://minecartAkshat.github.io/Smart-App/launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
 2. Connect to sandbox (app automatically constructs FHIR endpoint using encoded launchOptions configuration and redirects browser to sandbox).
 3. On **Patient Login**, select a test patient and select *Login*. The sandbox will accept any password for demo purposes.
 4. On **Authorize App Launch**, review requested permissions and select *Approve*. Requested permissions allow app to obtain patient context and read Patient and Observation resources.
@@ -113,5 +113,17 @@ Application includes patient-facing digital sharing feature (through its experim
 Current implementation references api.vaxx.link (creates sharing location and hosts encrypted content) and viewer.tcpdev.org (provides viewer workflow used by generated QR code and link), both external dependencies.
 Generated document is a limited patient health summary.
 
+## Future Development
+
+1. Validate SMART authorization and FHIR retrieval against additional compatible R4 servers.
+2. Test SMART Health Link interoperability with independent receiving applications.
+3. Add plain-language explanations for supported measurements and lab results.
+4. Explore adjustable text size, contrast, reduced motion, and configurable explanation detail.
+5. Add historical result view and filtering by category and date.
+6. Gather usability feedback from autistic adults, caregivers, and healthcare professionals.
+
 ## References
 
+[SMART App Launch](https://hl7.org/fhir/smart-app-launch/)
+[HL7 FHIR R4](https://hl7.org/fhir/R4/)
+[SMART Health IT Sandbox](https://launch.smarthealthit.org/)
