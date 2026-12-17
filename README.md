@@ -49,12 +49,13 @@ Steps:
 
 ## Requirement 2: FHIR Data Retrieval and Use
 
-**Sandbox:** 
+**Sandbox:** https://launch.smarthealthit.org/v/r4/sim/___/fhir (FHIR R4, synthetic data).
 
 | Resource | Purpose |
 | --- | --- |
 | Patient | Retrieves patient identity and available demographics. |
 | Observation | Retrieves selected measurements and laboratory results. |
+
 
 ## Requirement 3: SMART Workflow and Settings
 
@@ -62,7 +63,7 @@ Library: fhirclient.js 3.0.1, qrcodejs 1.0.0 loaded from jsdelivr.
 
 | Component | In This App |
 | --- | --- |
-| Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch (patient to be selected). |
+| Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch through authorized SMART session. |
 | FHIR server base URL | sandboxIss, built as https://launch.smarthealthit.org/v/r4/sim/{encoded launchOptions}/fhir. authorize() reads {iss}/.well-known/smart-configuration to find authorization and token endpoints. |
 | Client ID | my_web_app : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
 | Scope | openid fhirUser returns ID token naming signed-in user. patient/Patient.read and patient/Observation.read allow reading these resources for the user (patient). All resources are read-only. |
