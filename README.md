@@ -2,9 +2,9 @@
 
 A patient-facing SMART on FHIR application that retrieves Patient and selected Observation resources from a FHIR R4 server and presents the information through a clear, organized, and sharable dashboard. The app focuses on recent health measurements and lab results (retrieved through SMART on FHIR authorization) and includes an experimental SMART Health Link feature for sharing a limited FHIR health summary through QR Code.
 
--**App:** https://minecartAkshat.github.io/Smart-App/launch.html
+- **App:** https://minecartAkshat.github.io/Smart-App/launch.html
 
--**Repository:** https://github.com/minecartAkshat/Smart-App
+- **Repository:** https://github.com/minecartAkshat/Smart-App
 
 ## Files
 
@@ -92,11 +92,11 @@ Library: fhirclient.js 3.0.1 loaded from jsdelivr.
 
 ## Requirement 5: Responsible Development
 
--**Synthetic Data:** app only connects with the SMART Health IT sandbox, whose patients are synthetic for testing and development purposes. No real patient data is involved with this application or unverified public services.
+- **Synthetic Data:** app only connects with the SMART Health IT sandbox, whose patients are synthetic for testing and development purposes. No real patient data is involved with this application or unverified public services.
 
--**Secret Protection:** repository contains no passwords, tokens, or client secrets. The app is a public browser-based client with no secrets. Access token only exists in the browser tab's sessionStorage, which is never written to repository or exported files and is cleared upon signing out. HTTPS used for deployed authorization and data exchange.
+- **Secret Protection:** repository contains no passwords, tokens, or client secrets. The app is a public browser-based client with no secrets. Access token only exists in the browser tab's sessionStorage, which is never written to repository or exported files and is cleared upon signing out. HTTPS used for deployed authorization and data exchange.
 
--**Limitations:** currently only retrieves Patient and certain Observation resources; does not currently provide proxy or caregiver authorization; does not provide clinical decision support, diagnosis, or treatment recommendations; accessibility goals will require further implementation and usability evaluation.
+- **Limitations:** currently only retrieves Patient and certain Observation resources; does not currently provide proxy or caregiver authorization; does not provide clinical decision support, diagnosis, or treatment recommendations; accessibility goals will require further implementation and usability evaluation.
 
 ## Requirement 6: Patient-Facing "Kill the Clipboard" Feature
 
