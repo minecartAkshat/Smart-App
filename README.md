@@ -4,7 +4,7 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 
 -**App:** https://minecartAkshat.github.io/Smart-App/launch.html
 
--**Repository:** https://minecartAkshat.github.io/Smart-App
+-**Repository:** https://github.com/minecartAkshat/Smart-App
 
 ## Files
 
