@@ -2,7 +2,7 @@
 
 A patient-facing SMART on FHIR application that retrieves Patient and selected Observation resources from a FHIR R4 server and presents the information through a clear, organized, and sharable dashboard. The app focuses on recent health measurements and lab results (retrieved through SMART on FHIR authorization) and includes an experimental SMART Health Link feature for sharing a limited FHIR health summary through QR Code.
 
-- **App:** https://minecartAkshat.github.io/Smart-App/launch.html
+- **App:** https://minecartAkshat.github.io/Smart-App
 
 - **Repository:** https://github.com/minecartAkshat/Smart-App
 
