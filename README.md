@@ -76,7 +76,7 @@ Library: fhirclient.js 3.0.1 loaded from jsdelivr.
 | --- | --- |
 | Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch through authorized SMART session. |
 | FHIR server base URL | 'sandboxIss', built as 'https://launch.smarthealthit.org/v/r4/sim/{encoded launchOptions}/fhir'. authorize() reads {iss}/.well-known/smart-configuration to find authorization and token endpoints. |
-| Client ID | my_web_app : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
+| Client ID | 'my_web_app' : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
 | Scope | openid fhirUser returns ID token naming signed-in user. patient/Patient.read and patient/Observation.read allow reading these resources for the user (patient). All resources are read-only. |
 | Redirect URI | index.html, redirected by authorization server with authorization code. It must match app's registered redirect so codes are only delivered on this app. |
 | Starting Authorization | launch.html calls 'FHIR.oauth2.authorize({ clientId , scope , redirectUri , iss })'. Library performs discovery, creates PKCE 'code_verifier' and 'code_challenge' and 'state' value, saves these values in 'sessionStorage', and redirects browser to authorization endpoint. |
