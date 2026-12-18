@@ -26,14 +26,14 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 
 | Feature | Description |
 | --- | --- |
-| First URL to open | `https://minecartAkshat.github.io/Smart-App/launch.html` |
+| First URL to open | `https://minecartAkshat.github.io/Smart-App` |
 | Sandbox | SMART Health IT R4 Sandbox (`https://launch.smarthealthit.org/`). No launch setup needed, as `launch.html` contains sandbox settings.|
 | Launch Mode | Patient Standalone Launch (sandbox launch type 3, encoded in `launchOptions`). |
 | Manual Configuration Required | None. All configuration is public and available in `launch.html` (See Requirement 3).|
 
 Steps:
 
-1. Open the [link](https://minecartAkshat.github.io/Smart-App/launch.html). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
+1. Open the [link](https://minecartAkshat.github.io/Smart-App). `launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/).
 2. Connect to sandbox (app automatically constructs FHIR endpoint using encoded launchOptions configuration and redirects browser to sandbox).
 3. On **Patient Login**, select a test patient and select *Login*. The sandbox will accept any password for demo purposes.
 4. On **Authorize App Launch**, review requested permissions and select *Approve*. Requested permissions allow app to obtain patient context and read Patient and Observation resources.
