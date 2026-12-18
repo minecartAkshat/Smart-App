@@ -54,10 +54,10 @@ Steps:
 
 **Sandbox:** 'https://launch.smarthealthit.org/v/r4/sim/___/fhir' (FHIR R4, synthetic data).
 
-| Resource | Purpose |
-| --- | --- |
-| Patient | Retrieves patient identity and available demographics. |
-| Observation | Retrieves selected measurements and laboratory results. |
+| Resource | Requests | Purpose |
+| --- | --- | --- |
+| Patient | Patient/{patientId} | Retrieves patient identity and available demographics. |
+| Observation | Observation?patient={patientId}&code={codes}&_count=100 | Retrieves selected measurements and laboratory results. |
 
 **How These Resources Relate:** the app uses returned resources as follows:
 * Retrieves Patient resource to establish identity displayed on dashboard.
