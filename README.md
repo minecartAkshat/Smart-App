@@ -26,10 +26,10 @@ A patient-facing SMART on FHIR application that retrieves Patient and selected O
 
 | Feature | Description |
 | --- | --- |
-| First URL to open | https://minecartAkshat.github.io/Smart-App/launch.html |
-| Sandbox | SMART Health IT R4 Sandbox ('https://launch.smarthealthit.org/'). No launch setup needed, as 'launch.html' contains sandbox settings.|
-| Launch Mode | Patient Standalone Launch (sandbox launch type 3, encoded in launchOptions). |
-| Manual Configuration Required | None. All configuration is public and available in launch.html (See Requirement 3).|
+| First URL to open | `https://minecartAkshat.github.io/Smart-App/launch.html` |
+| Sandbox | SMART Health IT R4 Sandbox (`https://launch.smarthealthit.org/`). No launch setup needed, as `launch.html` contains sandbox settings.|
+| Launch Mode | Patient Standalone Launch (sandbox launch type 3, encoded in `launchOptions`). |
+| Manual Configuration Required | None. All configuration is public and available in `launch.html` (See Requirement 3).|
 
 Steps:
 
@@ -37,7 +37,7 @@ Steps:
 2. Connect to sandbox (app automatically constructs FHIR endpoint using encoded launchOptions configuration and redirects browser to sandbox).
 3. On **Patient Login**, select a test patient and select *Login*. The sandbox will accept any password for demo purposes.
 4. On **Authorize App Launch**, review requested permissions and select *Approve*. Requested permissions allow app to obtain patient context and read Patient and Observation resources.
-5. The browser redirects to index.html, which displays the patient dashboard titled "My Health Record". App restores authorized session and retrieves patient information.
+5. The browser redirects to `index.html`, which displays the patient dashboard titled "My Health Record". App restores authorized session and retrieves patient information.
 6. Review dashboard to confirm patient information and available recent result.
    * **Success:** the page displays Patient Information (including name, age, gender, and date of birth), most recent results cards (blood pressure, height, and HDL/LDL cholesterol), About Your Results (explanation of information coming from patient record and unavailable information indicated as "Not Recorded"), and link for sharing health information.
 7. (*Optional*) At the bottom of the record, select *Create QR Code* to generate QR code for encrypted summary of patient and sharable link (scan via phone).
@@ -52,35 +52,35 @@ Steps:
 
 ## Requirement 2: FHIR Data Retrieval and Use
 
-**Sandbox:** 'https://launch.smarthealthit.org/v/r4/sim/___/fhir' (FHIR R4, synthetic data).
+**Sandbox:** `https://launch.smarthealthit.org/v/r4/sim/___/fhir` (FHIR R4, synthetic data).
 
 | Resource | Requests | Purpose |
 | --- | --- | --- |
-| Patient | Patient/{patientId} | Retrieves patient identity and available demographics. |
-| Observation | Observation?patient={patientId}&code={codes}&_count=100 | Retrieves selected measurements and laboratory results. |
+| Patient | `Patient/{patientId}` | Retrieves patient identity and available demographics. |
+| Observation | `Observation?patient={patientId}&code={codes}&_count=100` | Retrieves selected measurements and laboratory results. |
 
 **How These Resources Relate:** the app uses returned resources as follows:
 * Retrieves Patient resource to establish identity displayed on dashboard.
 * Searches for supported Observation codes for patient.
-* Follows FHIR Bundle's next links to retrieve additional pages for paginated results.
+* Follows FHIR Bundle's `next` links to retrieve additional pages for paginated results.
 * Identifies matching observations by LOINC codes.
 * Selects latest matching observation using available effective or issued date information.
-* Extracts valueQuantity values and available units for display.
+* Extracts `valueQuantity` values and available units for display.
 * Formats available observation dates for result cards.
 
 ## Requirement 3: SMART Workflow and Settings
 
-Library: fhirclient.js 3.0.1 loaded from jsdelivr.
+Library: `fhirclient.js 3.0.1` loaded from jsdelivr.
 
 | Component | In This App |
 | --- | --- |
-| Launch Type | Standalone patient launch (Type 3, encoded in launchOptions list). Started by user opening launch.html. launch/patient requests patient context for a standalone launch through authorized SMART session. |
-| FHIR server base URL | 'sandboxIss', built as 'https://launch.smarthealthit.org/v/r4/sim/{encoded launchOptions}/fhir'. authorize() reads {iss}/.well-known/smart-configuration to find authorization and token endpoints. |
-| Client ID | 'my_web_app' : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
-| Scope | openid fhirUser returns ID token naming signed-in user. patient/Patient.read and patient/Observation.read allow reading these resources for the user (patient). All resources are read-only. |
-| Redirect URI | index.html, redirected by authorization server with authorization code. It must match app's registered redirect so codes are only delivered on this app. |
-| Starting Authorization | launch.html calls 'FHIR.oauth2.authorize({ clientId , scope , redirectUri , iss })'. Library performs discovery, creates PKCE 'code_verifier' and 'code_challenge' and 'state' value, saves these values in 'sessionStorage', and redirects browser to authorization endpoint. |
-| Completing Authorization | 'index.html' calls 'FHIR.oauth2.ready()'. It checks 'state', sends authorization code and 'code_verifier' to token endpoint, receives access token, and returns a client. Every client.request() then sends Authorization: Bearer {access token} to FHIR server. |
+| Launch Type | Standalone patient launch (Type 3, encoded in `launchOptions` list). Started by user opening `launch.html`. `launch/patient` requests patient context for a standalone launch through authorized SMART session. |
+| FHIR server base URL | `sandboxIss`, built as `https://launch.smarthealthit.org/v/r4/sim/{encoded launchOptions}/fhir`. authorize() reads `{iss}/.well-known/smart-configuration` to find authorization and token endpoints. |
+| Client ID | `my_web_app` : identifies application to authorization server. App is a public client with no client secret, so authorization code flow is protected by PKCE. |
+| Scope | `openid fhirUser` returns ID token naming signed-in user. `patient/Patient.read` and `patient/Observation.read` allow reading these resources for the user (patient). All resources are read-only. |
+| Redirect URI | `index.html`, redirected by authorization server with authorization code. It must match app's registered redirect so codes are only delivered on this app. |
+| Starting Authorization | launch.html calls `FHIR.oauth2.authorize({ clientId , scope , redirectUri , iss })`. Library performs discovery, creates PKCE `code_verifier` and `code_challenge` and `state` value, saves these values in `sessionStorage`, and redirects browser to authorization endpoint. |
+| Completing Authorization | `index.html` calls `FHIR.oauth2.ready()`. It checks `state`, sends authorization code and `code_verifier` to token endpoint, receives access token, and returns a client. Every `client.request()` then sends `Authorization: Bearer {access token}` to FHIR server. |
 
 ## Requirement 4: Accurate and Understandable Information
 
@@ -110,7 +110,7 @@ Application includes patient-facing digital sharing feature (through its experim
 6. App uploads encrypted content to external SMART Health Link hosting service.
 7. App create SMART Health Link payload and displays QR code and sharable viewer link.
 
-Current implementation references 'api.vaxx.link' (creates sharing location and hosts encrypted content) and 'viewer.tcpdev.org' (provides viewer workflow used by generated QR code and link), both external dependencies.
+Current implementation references `api.vaxx.link` (creates sharing location and hosts encrypted content) and `viewer.tcpdev.org` (provides viewer workflow used by generated QR code and link), both external dependencies.
 Generated document is a limited patient health summary.
 
 ## Future Development
